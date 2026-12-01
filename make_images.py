@@ -512,9 +512,7 @@ def rhino_xfdtd_sim2():
 
     os.chdir("..")
     
-rhino_xfdtd_sim()
 
-rhino_xfdtd_sim2(); exit()
 # MAIN =========================================================================
 
 
