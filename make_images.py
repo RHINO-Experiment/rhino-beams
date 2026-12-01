@@ -503,7 +503,7 @@ def rhino_xfdtd_sim2():
         fname = f"rhino_xfdtd_{freq}MHz.uan"
         freq_hz, za, az, beam_power = load_uan(fname)
 
-        plot_beam(beam_power, za, az, vmin=-37, vmax=16, name=fname, save_to=fname+".png")
+        plot_beam(beam_power, za, az, vmin=-35, vmax=16, name=fname, save_to=fname+".png")
 
         html.row(fname+".png")
 
@@ -512,7 +512,9 @@ def rhino_xfdtd_sim2():
 
     os.chdir("..")
     
+rhino_xfdtd_sim()
 
+rhino_xfdtd_sim2(); exit()
 # MAIN =========================================================================
 
 
