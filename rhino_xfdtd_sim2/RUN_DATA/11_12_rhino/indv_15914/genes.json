@@ -1,0 +1,88 @@
+{
+    "flare_length": 800.0,
+    "feed_length": 99.85125332242417,
+    "feed_loc": 0.6402512526189474,
+    "waveguide_height": 355.96025638996406,
+    "waveguide_length": 468.93927367698825,
+    "waveguide_width": 434.62137772598294,
+    "wall_pair0": {
+        "number": 0,
+        "h_angle": 25.50477140116185,
+        "e_angle": 28.040548520681323,
+        "ridge_height": 19.05686490934596,
+        "ridge_width_top": 1.8519686324157902,
+        "ridge_width_bottom": 45.86988022098104,
+        "ridge_thickness_top": 65.5074246952869,
+        "ridge_thickness_bottom": 11.537361263381463
+    },
+    "wall_pair1": {
+        "number": 1,
+        "h_angle": 14.164168007085115,
+        "e_angle": 25.989155084328846,
+        "ridge_height": 40.30663947054259,
+        "ridge_width_top": 23.72234200711947,
+        "ridge_width_bottom": 78.38362784695212,
+        "ridge_thickness_top": 99.71839279912787,
+        "ridge_thickness_bottom": 2.0558349038119927
+    },
+    "wall_pair2": {
+        "number": 2,
+        "h_angle": 11.617904068760938,
+        "e_angle": 15.939645631063671,
+        "ridge_height": 80.94399772921304,
+        "ridge_width_top": 60.65794115920114,
+        "ridge_width_bottom": 1.6653799125347257,
+        "ridge_thickness_top": 29.257479294331613,
+        "ridge_thickness_bottom": 36.2811879613856
+    },
+    "wall_pair3": {
+        "number": 3,
+        "h_angle": 30.0,
+        "e_angle": 11.818804501192659,
+        "ridge_height": 19.4924653064658,
+        "ridge_width_top": 29.632863619809257,
+        "ridge_width_bottom": 4.449274239081502,
+        "ridge_thickness_top": 38.29528374659873,
+        "ridge_thickness_bottom": 63.33331596164711
+    },
+    "wall_pair4": {
+        "number": 4,
+        "h_angle": 12.77870383558364,
+        "e_angle": 15.349785148485708,
+        "ridge_height": 84.03624691296515,
+        "ridge_width_top": 27.414628037944944,
+        "ridge_width_bottom": 29.813634577714186,
+        "ridge_thickness_top": 33.605596933722914,
+        "ridge_thickness_bottom": 55.45669207167928
+    },
+    "wall_pair5": {
+        "number": 5,
+        "h_angle": 30.0,
+        "e_angle": 23.33144998893892,
+        "ridge_height": 83.73884181046343,
+        "ridge_width_top": 9.964300247385083,
+        "ridge_width_bottom": 77.43584730608178,
+        "ridge_thickness_top": 31.873102983413403,
+        "ridge_thickness_bottom": 48.93485210546551
+    },
+    "wall_pair6": {
+        "number": 6,
+        "h_angle": 30.0,
+        "e_angle": 12.761831674782078,
+        "ridge_height": 95.5557373156094,
+        "ridge_width_top": 36.398560345668685,
+        "ridge_width_bottom": 59.5149125149085,
+        "ridge_thickness_top": 73.22347216639868,
+        "ridge_thickness_bottom": 72.92803281483269
+    },
+    "wall_pair7": {
+        "number": 7,
+        "h_angle": 23.652627202411775,
+        "e_angle": 25.468597766439927,
+        "ridge_height": 13.30010967191837,
+        "ridge_width_top": 93.18808534562828,
+        "ridge_width_bottom": 66.01460852396332,
+        "ridge_thickness_top": 61.68358380173373,
+        "ridge_thickness_bottom": 61.98138509922707
+    }
+}

@@ -7,16 +7,18 @@ called HornDry, HornWet, etc. corresponding to each zip file.
 The script will generate lots of images and form them into an HTML page. You can view each HTML page or
 convert to PDF. One page is generated for each of these groups of images:
 
-1. rhino_pyramidal_20240821: Data extracted from beamfits and npy file. Multiple frequencies.
+1. rhino_pyramidal_20240821: Beams extracted from beamfits and npy file. Multiple frequencies.
 
-2. rhino_horn_beam_data: All the different horns are combined into a single page, for comparison.
+2. rhino_horn_beam_data: All the different horns Dry/Wet etc. are shown on a single page, for comparison.
     The source data is CST files in the zip files. Multiple horns and multiple frequencies.
 
-3. rhino_corrugated_20240909: Data extracted from three CST files. A single horn, multiple frequencies.
+3. rhino_corrugated_20240909: Beams extracted from three CST files. A single horn, multiple frequencies.
 
-4. rhino_xfdtd_sim: Data extracted from one UAN file produced by xfdtd. A single horn, one frequency.
+4. rhino_xfdtd_sim: Beams extracted from one UAN file produced by xfdtd. A single horn, one frequency.
 
-Within each group 1..3 the images are plotted on the same range. The ranges have been determined
+5. rhino_xfdtd_sim2: Beams extracted from UAN files at different frequencies, produced by xfdtd. A single horn, many frequencies.
+
+Within each group the images are plotted on the same range. The ranges have been determined
 and hard coded into the script.
 
 This script might be using an old version of pyuvdata. https://github.com/RadioAstronomySoftwareGroup/pyuvdata.git
@@ -37,7 +39,7 @@ def show_overall_range(ra=None):
     if ra is None: ranges = np.loadtxt("ranges.txt")
     else: ranges = ra
     ranges = np.atleast_2d(ranges)
-    print(f"Overall range: {np.min(ranges[:, 0])} to {np.max(ranges[:, 1])} (Call plot_beam with these if not already there)")
+    print(f"Overall range: {np.min(ranges[:, 0])} to {np.max(ranges[:, 1])} in dB. (Call plot_beam with these if not already there)")
     
 class HTML:
     # Simple class to make dumping HTML easier, using limited tags.
@@ -69,7 +71,7 @@ class HTML:
 
 def load_uan(fname):
     """
-    Load antenna pattern data from a UAN text file from xfdtd.
+    Load antenna pattern data from a UAN text file.
     """
     def strip_header(f):
         # Parse and strip header lines from input file
@@ -94,13 +96,8 @@ def load_uan(fname):
             "Required headers missing"
         return phi_inc, theta_inc, magnitude_unit, freq_hz
 
-    def polar_to_re_im(fn, amp, phase):
-        # amp in dB and phase in degrees
-        return fn(amp) * (np.cos(np.deg2rad(phase)) + 1.j*np.sin(np.deg2rad(phase)))
-    
     # Helper conversion functions
     no_change = lambda vals: vals
-    to_power = lambda efield: (efield[0] * np.conj(efield[0]) + efield[1] * np.conj(efield[1])).real
     
     # Open file and parse data
     with open(fname) as f:
@@ -126,14 +123,14 @@ def load_uan(fname):
         _za = int(uan_values[i, 0])
         _az = int(uan_values[i, 1])
         
-        # E-field as complex number
-        E_za = polar_to_re_im(scale, uan_values[i, 2], uan_values[i, 4])
-        E_az = polar_to_re_im(scale, uan_values[i, 3], uan_values[i, 5])
         assert values[_za//za_inc, _az//az_inc] == 0, \
-               "az='%s' already has a value" % str(_az)
+               f"az={_az}, za={_za} already has a value"
 
-        # Convert E-field to power
-        values[_za//za_inc, _az//az_inc] = to_power((E_az, E_za))
+        # Convert gains to power. See https://github.com/hughbg/GENETIS_RHINO/blob/master/UAN_process_beam.pdf
+        G_linear_za = scale(uan_values[i, 2])
+        G_linear_az = scale(uan_values[i, 3])
+        values[_za//za_inc, _az//az_inc] = G_linear_za+G_linear_az
+
 
     # Check that array is filled
     assert np.min(values) > 0
@@ -191,7 +188,7 @@ def plot_beam(data, za, az, vmin=None, vmax=None, name="Beam", save_to=None):
         ndarray of shape (za.size, az.size). Power, on linear scale, not dB.
 
     """
-    grid_dim = 74
+    grid_dim = 74 #164
     
     assert data.shape[0] == za.size and data.shape[1] == az.size, "Bad shapes "+str(data.shape)+" "+str(za.size)+" "+str(az.size)
     assert np.min(data) >= 0, "Negative power - is this in dB?"
@@ -491,6 +488,31 @@ def rhino_xfdtd_sim():
 
     show_overall_range()
 
+    os.chdir("..")
+    
+    
+def rhino_xfdtd_sim2():
+    
+    os.chdir("rhino_xfdtd_sim2")
+    print("rhino_xfdtd_sim2 "+"="*50)
+
+    init_file("ranges.txt")
+    html = HTML("rhino_xfdtd_sim2.html")
+
+    for freq in range(60, 86):
+        fname = f"rhino_xfdtd_{freq}MHz.uan"
+        freq_hz, za, az, beam_power = load_uan(fname)
+
+        plot_beam(beam_power, za, az, vmin=-37, vmax=16, name=fname, save_to=fname+".png")
+
+        html.row(fname+".png")
+
+
+    show_overall_range()
+
+    os.chdir("..")
+    
+
 # MAIN =========================================================================
 
 
@@ -502,3 +524,4 @@ rhino_corrugated_20240909()
 
 rhino_xfdtd_sim()
 
+rhino_xfdtd_sim2()
